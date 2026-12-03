@@ -114,6 +114,12 @@ main{padding-bottom:48px}
 .wt{position:absolute;top:8px;right:8px;font-size:12px;font-weight:700;padding:3px 8px;border-radius:6px;background:rgba(0,0,0,.5);color:#fff}
 .wtitle{padding:10px 12px;font-size:15px;line-height:1.5;font-weight:500}
 .soon{display:block;margin:0 12px 10px;font-size:12px;color:var(--warn)}
+.course.wide{grid-column:1/-1}
+.grp{margin-top:8px;padding-top:14px;border-top:1px dashed var(--line)}
+.grp h4{font-family:var(--f-display);font-size:17px;margin:0 0 6px;display:flex;align-items:center;gap:8px}
+.grp h4 span{font-size:12px;background:var(--teal-soft);color:var(--teal-ink);border-radius:999px;padding:1px 9px}
+.grp .doc{margin:0 0 10px}
+.wnote{display:block;margin-top:4px;font-size:12.5px;color:var(--muted);font-weight:400}
 .empty{color:var(--muted);font-size:14.5px;border:1px dashed var(--line);border-radius:10px;padding:12px;text-align:center}
 /* viewer */
 .viewer{position:fixed;inset:0;z-index:40;display:grid;grid-template-rows:auto 1fr;background:rgba(6,16,22,.92);backdrop-filter:blur(6px)}
@@ -223,8 +229,31 @@ courses: [
     {title:"الشاي والخوارزميات: فن التفكير المنظم",type:"pdf",url:"https://drive.google.com/file/d/1QTyW2PIqavlKRe4Sg2MhmnHGjDEiUK1P/view"},
     {title:"درس تفاعلي: الخوارزميات ومخططات الانسياب",type:"link",url:""}]},
   {name:"مناهج وطرق البحث",code:"",doctor:"",desc:"يعرّف بمناهج البحث العلمي في التربية، وكيفية اختيار العينة وبناء أدوات جمع البيانات، وكتابة خطة بحث متكاملة.",works:[]},
-  {name:"الإحصاء البحثي",code:"",doctor:"",desc:"يتناول الأساليب الإحصائية الوصفية والاستدلالية المستخدمة في البحوث التربوية، وكيفية اختيار الأسلوب المناسب وتفسير نتائجه.",works:[
-    {title:"فيديو شرح للتمارين",type:"video",url:""}]},
+  {name:"الإحصاء البحثي",code:"",doctor:"",wide:true,desc:"يتناول الأساليب الإحصائية الوصفية والاستدلالية المستخدمة في البحوث التربوية، وكيفية اختيار الأسلوب المناسب وتفسير نتائجه. أعددت فيه شرحًا للمحاضرات، وحلولًا لتمارينها، ونفّذت التحليلات عمليًا على برنامج SPSS.",works:[
+    {title:"المجلد الكامل لأعمال المقرر",type:"folder",url:"https://drive.google.com/drive/folders/11H5bor48qWAHn9cKxNDqk0qZyzWE5ZNs"},
+    {title:"فيديو شرح للتمارين",type:"video",url:""}],
+   groups:[
+    {title:"إعادة شرح المحاضرات",works:[
+      {title:"إعادة شرح المحاضرة ١",type:"pdf",url:"https://drive.google.com/file/d/1h0DajVOSIz9f8Im-6VuihxH0mlVvCrBC/view"},
+      {title:"إعادة شرح المحاضرة ٢",type:"pdf",url:"https://drive.google.com/file/d/1IQiMcyzc2_yBzJRaXCtmz3nFMABm6-mj/view"},
+      {title:"إعادة شرح المحاضرة ٣",type:"pdf",url:"https://drive.google.com/file/d/1_iUd6V5ltesFJWihzRXo8c7sRYiWkKw1/view"},
+      {title:"إعادة شرح المحاضرة ٤",type:"pdf",url:"https://drive.google.com/file/d/1fnr7hR0p-d8FbPiqUDvW81GLRdnJYbJI/view"}]},
+    {title:"حل التمارين",works:[
+      {title:"حل تمارين المحاضرة ٣",type:"pdf",url:"https://drive.google.com/file/d/1KNnyqVMnBfksCd2dWZbEE8tOxHtb4-8s/view"},
+      {title:"حل تمارين المحاضرة ٤",type:"pdf",url:"https://drive.google.com/file/d/168U0dCBLWS5bISX55I36TbZYzbcelYZC/view"},
+      {title:"حل تمارين المحاضرة ٥",type:"pdf",url:"https://drive.google.com/file/d/1eNIdySQEYsXUgI_IYZwrLqnAZi1oBPuo/view"},
+      {title:"حل تمارين المحاضرة ٦",type:"pdf",url:"https://drive.google.com/file/d/1rRwTWckrKyQXNG_b5JC2QRyyiFoBCyza/view"},
+      {title:"حل تمارين المحاضرة ٧",type:"doc",url:"https://drive.google.com/file/d/1oputDAxn4hhJ7eY5j57R-0GlW9N7NLdC/view"},
+      {title:"حل تمارين المحاضرة ٨",type:"pdf",url:"https://drive.google.com/file/d/1642GVWJh5BWB3ZYCCDjPK_q9vpHGhVO0/view"},
+      {title:"حل تمارين المحاضرة ٩",type:"pdf",url:"https://drive.google.com/file/d/1tuWjxeKk0oNFsAnVaLEpfWPpBk5DJAVr/view"},
+      {title:"حل تمارين المحاضرة ١١",type:"doc",url:"https://drive.google.com/file/d/1FdV0KczPZ_6OPd4OaUnBLfCMKF13JSFu/view"}]},
+    {title:"التطبيقات العملية على SPSS",note:"كل تطبيق مجلد فيه ملف البيانات (.sav) وملفات المخرجات (.spv).",works:[
+      {title:"التطبيق الأول",type:"folder",url:"https://drive.google.com/drive/folders/1g_5r11ribDDD0aAgamFDkWIKxmqbWerV",note:"الإحصاء الوصفي، تحليل التباين «ف» وشيفيه، كروسكال–واليس، بيرسون، الانحدار الخطي"},
+      {title:"التطبيق الثاني",type:"folder",url:"https://drive.google.com/drive/folders/1CYrhxoEgjzqh4_mNwT9J-tmnCi7Bfpt9",note:"الإحصاء الوصفي، «ف» وشيفيه، كروسكال–واليس، بيرسون، معامل الانحدار"},
+      {title:"التطبيق الثالث",type:"folder",url:"https://drive.google.com/drive/folders/1bvDR8zuTk9upKSrhAas8NbVc75ww7Jlr",note:"إدخال البيانات وتجهيزها في SPSS"},
+      {title:"التطبيق الرابع",type:"folder",url:"https://drive.google.com/drive/folders/1Sw34ErhKH1IfO2O5c8ez8ngcSt10X_H3",note:"مقاييس النزعة المركزية والتشتت، معامل بيرسون"},
+      {title:"التطبيق الخامس",type:"folder",url:"https://drive.google.com/drive/folders/152Emk04FNJI77vLhT3WJCDmge5iyS8PS",note:"ارتباط بيرسون، ارتباط سبيرمان"},
+      {title:"اختبارات «ت» واللامعلمية",type:"folder",url:"https://drive.google.com/drive/folders/1-FKNtlOHR8Mx1kuHpFT7WZqm8VxqkW4r",note:"«ت» لعينتين مستقلتين، «ت» لعينتين مرتبطتين، ويلكوكسون"}]}]},
   {name:"التعليم الإلكتروني",code:"",doctor:"",desc:"يدرس أنماط التعليم الإلكتروني وبيئاته ومتطلبات تطبيقه، وعلاقته بالتقنيات الحديثة ومنها الذكاء الاصطناعي.",works:[
     {title:"التعليم الإلكتروني والذكاء الاصطناعي",type:"pdf",url:"https://drive.google.com/file/d/1kHCd9UHWOzLHRCsLR8ZVC-qPjdHaNfS7/view"}]},
   {name:"الاتجاهات الحديثة في تقنيات التعليم",code:"٧٠٤ تقن-٢",doctor:"",desc:"يستعرض أحدث الاتجاهات في المجال مثل الواقع الافتراضي والمعزز والفصل المقلوب والفصول الذكية، وطرق توظيفها في التعليم.",works:[
@@ -279,13 +308,14 @@ marquee: ["التصميم التعليمي","تحليلات التعلم","ال�
 
 const app = document.getElementById('app');
 const VIEWS = {home:'الرئيسية',theory:'الأسس النظرية',courses:'المقررات والأعمال',cv:'السيرة والإنجازات'};
-const TYPES = {pdf:'PDF',video:'فيديو',pres:'عرض',doc:'مستند',link:'رابط'};
-const TC = {pdf:['#b4321f','#e8663f'],video:['#6d28d9','#a855f7'],pres:['#0d6f68','#2bbcb0'],doc:['#1d4ed8','#60a5fa'],link:['#0e7490','#22c5d8']};
+const TYPES = {pdf:'PDF',video:'فيديو',pres:'عرض',doc:'مستند',link:'رابط',folder:'مجلد'};
+const TC = {pdf:['#b4321f','#e8663f'],video:['#6d28d9','#a855f7'],pres:['#0d6f68','#2bbcb0'],doc:['#1d4ed8','#60a5fa'],link:['#0e7490','#22c5d8'],folder:['#a16207','#eab308']};
 const TI = {
   pdf:'<path d="M14 4h14l8 8v28a2 2 0 0 1-2 2H14a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" fill="none" stroke="#fff" stroke-width="2.5"/><path d="M28 4v8h8" fill="none" stroke="#fff" stroke-width="2.5"/><path d="M17 22h14M17 28h14M17 34h9" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>',
   video:'<rect x="6" y="10" width="36" height="26" rx="5" fill="none" stroke="#fff" stroke-width="2.5"/><path d="M21 17v12l10-6z" fill="#fff"/>',
   pres:'<rect x="6" y="8" width="36" height="24" rx="3" fill="none" stroke="#fff" stroke-width="2.5"/><path d="M24 32v8M17 40h14" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><path d="M13 26l7-7 5 5 9-9" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>',
   doc:'<path d="M12 6h24v36H12z" fill="none" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/><path d="M17 15h14M17 21h14M17 27h14M17 33h8" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>',
+  folder:'<path d="M6 14a3 3 0 0 1 3-3h9l4 4h17a3 3 0 0 1 3 3v17a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3z" fill="none" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/>',
   link:'<path d="M20 28l8-8" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><path d="M22 16l3-3a7 7 0 0 1 10 10l-3 3M26 32l-3 3a7 7 0 0 1-10-10l3-3" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>'};
 const LOGO = '<svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#0e3a3f"/><path d="M20 10 6 16.5 20 23l14-6.5z" fill="#2bbcb0"/><path d="M12 20v6c0 2 3.6 4 8 4s8-2 8-4v-6l-8 3.7z" fill="#e8f6f5"/><path d="M32 17.5v7" stroke="#2bbcb0" stroke-width="1.8" stroke-linecap="round"/><circle cx="32" cy="25.5" r="1.6" fill="#2bbcb0"/></svg>';
 
@@ -293,7 +323,7 @@ function h(t, a, ...k) { const e = document.createElement(t); if (a) for (const 
 const num = s => { s = String(s || '').replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)); return /^\s*\d+\s*$/.test(s) ? +s : 0; };
 const safe = u => /^https:\/\//i.test(u || '') ? u : null;
 const driveId = u => { const m = String(u || '').match(/drive\.google\.com\/(?:file\/d\/|open\?id=)([\w-]+)/); return m ? m[1] : null; };
-const embedUrl = u => { const id = driveId(u); if (id) return 'https://drive.google.com/file/d/' + id + '/preview'; if (/canva\.com\/design\/[^/]+\/[^/?]+\/view/.test(u)) return u.split('?')[0] + '?embed'; return null; };
+const embedUrl = u => { const fm = String(u || '').match(/drive\.google\.com\/drive\/folders\/([\w-]+)/); if (fm) return 'https://drive.google.com/embeddedfolderview?id=' + fm[1] + '#grid'; const id = driveId(u); if (id) return 'https://drive.google.com/file/d/' + id + '/preview'; if (/canva\.com\/design\/[^/]+\/[^/?]+\/view/.test(u)) return u.split('?')[0] + '?embed'; return null; };
 const svg = k => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('viewBox', '0 0 48 48'); s.setAttribute('aria-hidden', 'true'); s.innerHTML = TI[k]; return s; };
 
 /* ---------- العارض ---------- */
@@ -324,7 +354,7 @@ function photo() {
   box.append(img); return box;
 }
 function stats() {
-  const works = S.courses.reduce((n, c) => n + c.works.filter(w => safe(w.url)).length, 0);
+  const works = S.courses.reduce((n, c) => n + [...c.works, ...(c.groups || []).flatMap(g => g.works)].filter(w => safe(w.url) && w.type !== 'folder').length, 0);
   const att = S.attended.reduce((n, x) => n + num(x[1]), 0);
   const yrs = new Date().getFullYear() - 2007;
   const s = (b, t) => h('div', {class:'stat'}, h('b', null, b), h('span', null, t));
@@ -360,11 +390,11 @@ function work(w) {
   const th = h('div', {class:'thumb', style:'--c1:' + TC[k][0] + ';--c2:' + TC[k][1]}, svg(k));
   if (id) { const img = h('img', {src:'https://drive.google.com/thumbnail?id=' + id + '&sz=w480', alt:'', loading:'lazy', referrerpolicy:'no-referrer'}); img.onerror = () => img.remove(); th.append(img); }
   th.append(h('span', {class:'wt'}, TYPES[w.type] || 'رابط'));
-  return h('li', null, h('button', {class:'work', type:'button', disabled: u ? null : true, onclick: u ? () => openViewer(w, u) : null, 'aria-label': 'استعراض: ' + w.title}, th, h('span', {class:'wtitle'}, w.title), u ? null : h('span', {class:'soon'}, 'يُضاف قريبًا')));
+  return h('li', null, h('button', {class:'work', type:'button', disabled: u ? null : true, onclick: u ? () => openViewer(w, u) : null, 'aria-label': 'استعراض: ' + w.title}, th, h('span', {class:'wtitle'}, w.title, w.note ? h('small', {class:'wnote'}, w.note) : null), u ? null : h('span', {class:'soon'}, 'يُضاف قريبًا')));
 }
 function course(c) {
   const works = c.works.length ? h('ul', {class:'works'}, c.works.map(work)) : h('div', {class:'empty'}, 'تُضاف أعمال هذا المقرر قريبًا.');
-  return h('article', {class:'course'}, h('div', {class:'top'}, h('div', null, h('h3', null, c.name), c.doctor ? h('div', {class:'doc'}, 'أستاذ المقرر: ' + c.doctor) : null), c.code ? h('span', {class:'code'}, c.code) : null), c.desc ? h('p', {class:'desc'}, c.desc) : null, works);
+  return h('article', {class:'course' + (c.wide ? ' wide' : '')}, h('div', {class:'top'}, h('div', null, h('h3', null, c.name), c.doctor ? h('div', {class:'doc'}, 'أستاذ المقرر: ' + c.doctor) : null), c.code ? h('span', {class:'code'}, c.code) : null), c.desc ? h('p', {class:'desc'}, c.desc) : null, works, (c.groups || []).map(g => h('div', {class:'grp'}, h('h4', null, g.title, h('span', null, g.works.length)), g.note ? h('p', {class:'doc'}, g.note) : null, h('ul', {class:'works'}, g.works.map(work)))));
 }
 function courses() {
   return [phead('الجزء الثاني', 'المقررات والأعمال', 'لكل مقرر وصف مختصر، ثم أعمالي فيه. اضغط على أي عمل لتستعرضه داخل الملف.'),
