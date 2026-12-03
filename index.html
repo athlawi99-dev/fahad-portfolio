@@ -223,7 +223,8 @@ theory: [
     {h:"",t:"Reiser, R. A., & Dempsey, J. V. (2018). Trends and issues in instructional design and technology (4th ed.). Pearson."}]}
 ],
 courses: [
-  {name:"تقنيات التعليم",code:"",doctor:"",desc:"مدخل إلى المجال: مفهوم تقنيات التعليم وتطوره التاريخي ومجالاته، ودور التقنية في تطوير عمليتي التعليم والتعلم.",works:[]},
+  {name:"تقنيات التعليم",code:"",doctor:"",desc:"مدخل إلى المجال: مفهوم تقنيات التعليم وتطوره التاريخي ومجالاته، ودور التقنية في تطوير عمليتي التعليم والتعلم.",works:[
+    {title:"عرض تقديمي: تقنيات التعليم",type:"pres",url:"https://prezi.com/view/PCY3isKe5OXSzS6FzkaF/"}]},
   {name:"التصميم التعليمي",code:"",doctor:"",desc:"يتناول نماذج التصميم التعليمي ونظريات التعلم التي تقوم عليها، ويطبّق مراحل التصميم من التحليل حتى التقويم في بناء دروس ومواقف تعليمية.",works:[
     {title:"مرحلة التحليل",type:"pdf",url:"https://drive.google.com/file/d/1vK-8Yt3tT3gHMM5jZlaumyN4t1aRzE0B/view"},
     {title:"مرحلة التحليل – تصميم تفاعلي",type:"pres",url:"https://www.canva.com/design/DAG3bisZkLI/view"},
@@ -331,7 +332,7 @@ function h(t, a, ...k) { const e = document.createElement(t); if (a) for (const 
 const num = s => { s = String(s || '').replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)); return /^\s*\d+\s*$/.test(s) ? +s : 0; };
 const safe = u => /^https:\/\//i.test(u || '') ? u : null;
 const driveId = u => { const m = String(u || '').match(/drive\.google\.com\/(?:file\/d\/|open\?id=)([\w-]+)/); return m ? m[1] : null; };
-const embedUrl = u => { const fm = String(u || '').match(/drive\.google\.com\/drive\/folders\/([\w-]+)/); if (fm) return 'https://drive.google.com/embeddedfolderview?id=' + fm[1] + '#grid'; const id = driveId(u); if (id) return 'https://drive.google.com/file/d/' + id + '/preview'; if (/canva\.com\/design\/[^/]+\/[^/?]+\/view/.test(u)) return u.split('?')[0] + '?embed'; return null; };
+const embedUrl = u => { const fm = String(u || '').match(/drive\.google\.com\/drive\/folders\/([\w-]+)/); if (fm) return 'https://drive.google.com/embeddedfolderview?id=' + fm[1] + '#grid'; const id = driveId(u); if (id) return 'https://drive.google.com/file/d/' + id + '/preview'; if (/canva\.com\/design\/[^/]+\/[^/?]+\/view/.test(u)) return u.split('?')[0] + '?embed'; const pz = String(u).match(/prezi\.com\/(?:view|p|v)\/([\w-]+)/); if (pz) return 'https://prezi.com/p/embed/' + pz[1] + '/'; return null; };
 const svg = k => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('viewBox', '0 0 48 48'); s.setAttribute('aria-hidden', 'true'); s.innerHTML = TI[k]; return s; };
 
 /* ---------- العارض ---------- */
