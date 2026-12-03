@@ -37,9 +37,10 @@ button{font:inherit;cursor:pointer}
 .hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.25fr .9fr;gap:48px;align-items:center;padding-block:64px}
 .eyebrow{font-size:14px;color:var(--hero-muted)}
 .hero h1{font-size:clamp(32px,5vw,52px);margin:10px 0 6px;color:#fff}
-.hero h1 .w{display:inline-block;opacity:0;transform:translateY(.45em);filter:blur(6px);animation:wIn .7s cubic-bezier(.2,.7,.2,1) forwards,wGlow 1.2s ease-in-out forwards;animation-delay:calc(var(--i) * 140ms),calc(var(--i) * 140ms + 650ms)}
+.hero h1 .w{display:inline-block;opacity:0;transform:translateY(.45em);filter:blur(6px);animation:wIn .7s cubic-bezier(.2,.7,.2,1) forwards,wGlow 3.2s ease-in-out infinite,wFloat 4s ease-in-out infinite;animation-delay:calc(var(--i) * 140ms),calc(var(--i) * 260ms + 800ms),calc(var(--i) * 300ms + 800ms)}
 @keyframes wIn{to{opacity:1;transform:none;filter:blur(0)}}
-@keyframes wGlow{0%,100%{color:#fff;text-shadow:none}50%{color:#6fe0d4;text-shadow:0 0 18px rgba(111,224,212,.55)}}
+@keyframes wGlow{0%,45%,100%{color:#fff;text-shadow:none}22%{color:#6fe0d4;text-shadow:0 0 20px rgba(111,224,212,.6)}}
+@keyframes wFloat{0%,100%{translate:0 0}50%{translate:0 -4px}}
 .roles{font-family:var(--f-display);color:#6fe0d4;font-size:clamp(16px,2vw,19px)}
 .bio{color:var(--hero-muted);max-width:60ch;margin:18px 0 26px}
 .cta{display:flex;gap:12px;flex-wrap:wrap}
