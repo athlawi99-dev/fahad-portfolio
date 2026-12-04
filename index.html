@@ -349,7 +349,7 @@ marquee: ["التصميم التعليمي","تحليلات التعلم","ال�
 /* ===================== نهاية البيانات ===================== */
 
 const app = document.getElementById('app');
-const VIEWS = {home:'الرئيسية',theory:'الأسس النظرية',courses:'المقررات والأعمال',cv:'السيرة والإنجازات'};
+const VIEWS = {home:'الرئيسية',theory:'الأسس النظرية',courses:'المقررات والأعمال',cv:'التدريب والشهادات'};
 const TYPES = {pdf:'PDF',video:'فيديو',pres:'عرض',doc:'مستند',link:'رابط',folder:'مجلد'};
 const TC = {pdf:['#b4321f','#e8663f'],video:['#6d28d9','#a855f7'],pres:['#0d6f68','#2bbcb0'],doc:['#1d4ed8','#60a5fa'],link:['#0e7490','#22c5d8'],folder:['#a16207','#eab308']};
 const TI = {
@@ -406,14 +406,17 @@ function marq() { const HL = ['وسيلة', 'المتعلم،', 'الأثر']; c
 function home() {
   const p = S.profile;
   const name = h('h1'); p.name.split(/\s+/).forEach((w, i) => { if (i) name.append(' '); name.append(h('span', {class:'w', style:'--i:' + i}, w)); });
-  const hero = h('section', {class:'hero'}, h('div', {class:'wrap'}, h('div', null, h('div', {class:'eyebrow'}, p.eyebrow), name, h('div', {class:'roles'}, p.roles), h('p', {class:'bio'}, p.bio), h('div', {class:'cta'}, h('a', {class:'btn primary', href:'#courses'}, 'استعرض المقررات والأعمال'), h('a', {class:'btn ghost', href:'#cv'}, 'السيرة والإنجازات'))), photo()));
+  const hero = h('section', {class:'hero'}, h('div', {class:'wrap'}, h('div', null, h('div', {class:'eyebrow'}, p.eyebrow), name, h('div', {class:'roles'}, p.roles), h('p', {class:'bio'}, p.bio), h('div', {class:'cta'}, h('a', {class:'btn primary', href:'#courses'}, 'استعرض المقررات والأعمال'), h('a', {class:'btn ghost', href:'#cv'}, 'التدريب والشهادات'))), photo()));
   const phil = S.theory.find(b => /فلسف/.test(b.title));
   const tile = (href, t, d) => h('a', {class:'tile', href, 'data-k': t.replace(/^ال/, '').charAt(0)}, h('h3', null, t), h('p', null, d), h('span', {class:'go'}, 'انتقل ←'));
-  return [hero, stats(), marq(),
+  return [hero, stats(),
+    h('div', {class:'wrap'}, h('section', {class:'sec two'}, dated(S.education, 'المؤهلات العلمية', 'التعليم'), dated(S.experience, 'الخبرات المهنية', 'المسار الوظيفي')),
+      h('section', {class:'sec'}, h('div', {class:'sec-head'}, h('div', null, h('span', {class:'kicker'}, 'خارج الميدان المدرسي'), h('h2', null, 'خبرات أخرى'))), h('ul', {class:'listp'}, S.outside.map(t => h('li', null, t))))),
+    marq(),
     h('section', {class:'sec'}, h('div', {class:'wrap'}, h('div', {class:'sec-head'}, h('h2', null, 'استكشف الملف')), h('div', {class:'tiles'},
       tile('#theory', 'الأسس النظرية', 'مفهوم تقنيات التعليم وتطوره، ونماذج التصميم التعليمي، ونظريات التعلم، والرواد، وفلسفتي في التعليم.'),
       tile('#courses', 'المقررات والأعمال', S.courses.length + ' مقررًا، لكل مقرر وصف مختصر وأعمالي فيه، تستعرضها داخل الملف مباشرة.'),
-      tile('#cv', 'السيرة والإنجازات', 'المؤهلات والخبرات المهنية مرتبة زمنيًا، والبرامج التي قدمتها مدربًا أو حضرتها متدربًا.')))),
+      tile('#cv', 'التدريب والشهادات', 'البرامج التي قدمتها مدربًا، والبرامج التدريبية التي حضرتها مع ساعاتها وشهاداتها.')))),
     phil ? h('section', {class:'sec'}, h('div', {class:'wrap'}, h('span', {class:'kicker'}, 'فلسفتي في التعليم'), h('p', {class:'quote'}, phil.intro))) : null];
 }
 function phead(k, t, d) { return h('section', {class:'phead'}, h('div', {class:'wrap'}, h('span', {class:'kicker', style:'color:#6fe0d4'}, k), h('h1', null, t), d ? h('p', null, d) : null)); }
@@ -454,10 +457,8 @@ function table(list, heading, kicker, note) {
       h('div', {class:'row ft'}, h('span', null), h('span', null, 'إجمالي الساعات'), h('span', {class:'hr'}, total))));
 }
 function cv() {
-  return [phead('الجزء الثالث', 'السيرة والإنجازات', 'المؤهلات والخبرات مرتبة من الأقدم إلى الأحدث، ثم البرامج التدريبية كاملة.'),
-    h('div', {class:'wrap'}, h('section', {class:'sec two'}, dated(S.education, 'المؤهلات العلمية', 'التعليم'), dated(S.experience, 'الخبرات المهنية', 'المسار الوظيفي')),
-      h('section', {class:'sec'}, h('div', {class:'sec-head'}, h('div', null, h('span', {class:'kicker'}, 'خارج الميدان المدرسي'), h('h2', null, 'خبرات أخرى'))), h('ul', {class:'listp'}, S.outside.map(t => h('li', null, t)))),
-      table(S.trainer, 'برامج قدمتها مدربًا', 'التدريب', 'يُحسب الإجمالي من البرامج المحددة بالساعات فقط.'),
+  return [phead('الجزء الثالث', 'التدريب والشهادات', 'البرامج التي قدمتها مدربًا، والبرامج التدريبية التي حضرتها مع ساعاتها.'),
+    h('div', {class:'wrap'}, table(S.trainer, 'برامج قدمتها مدربًا', 'التدريب', 'يُحسب الإجمالي من البرامج المحددة بالساعات فقط.'),
       table(S.attended, 'برامج تدريبية حضرتها', 'التطوير المهني'))];
 }
 function foot() {
